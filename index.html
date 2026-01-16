@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анатомія тварин: будова визначає спосіб життя</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1>Анатомія тварин: будова визначає спосіб життя</h1>
+                <button class="theme-toggle" id="themeToggle" title="Перемкнути тему">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+            <p class="subtitle">Досліджуй, як анатомічна будова впливає на спосіб життя тварин</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Mode Selection -->
+            <section class="mode-selection">
+                <h2>Режим симуляції</h2>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" data-mode="basic">
+                        <span class="mode-icon">🔍</span>
+                        <span class="mode-name">Базовий</span>
+                        <span class="mode-desc">Дослідження та вивчення</span>
+                    </button>
+                    <button class="mode-btn" data-mode="advanced">
+                        <span class="mode-icon">⚙️</span>
+                        <span class="mode-name">Просунутий</span>
+                        <span class="mode-desc">Модифікація параметрів</span>
+                    </button>
+                    <button class="mode-btn" data-mode="challenge">
+                        <span class="mode-icon">🎯</span>
+                        <span class="mode-name">Дослідницький</span>
+                        <span class="mode-desc">Виклики виживання</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Animal Selection -->
+            <section class="animal-selection">
+                <h2>Крок 1: Виберіть тварину</h2>
+                <div class="animal-buttons">
+                    <button class="animal-btn" data-animal="fish">
+                        <span class="animal-icon">🐟</span>
+                        <span class="animal-name">Риба</span>
+                    </button>
+                    <button class="animal-btn" data-animal="frog">
+                        <span class="animal-icon">🐸</span>
+                        <span class="animal-name">Жаба</span>
+                    </button>
+                    <button class="animal-btn" data-animal="lizard">
+                        <span class="animal-icon">🦎</span>
+                        <span class="animal-name">Ящірка</span>
+                    </button>
+                    <button class="animal-btn" data-animal="bird">
+                        <span class="animal-icon">🐦</span>
+                        <span class="animal-name">Птах</span>
+                    </button>
+                    <button class="animal-btn" data-animal="mammal">
+                        <span class="animal-icon">🐰</span>
+                        <span class="animal-name">Ссавець</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- System Selection -->
+            <section class="system-selection" id="systemSelection" style="display: none;">
+                <h2>Крок 2: Оберіть систему органів</h2>
+                <div class="system-buttons">
+                    <button class="system-btn" data-system="skeletal">
+                        <span class="system-icon">🦴</span>
+                        <span class="system-name">Опорно-рухова</span>
+                    </button>
+                    <button class="system-btn" data-system="respiratory">
+                        <span class="system-icon">🫁</span>
+                        <span class="system-name">Дихальна</span>
+                    </button>
+                    <button class="system-btn" data-system="nervous">
+                        <span class="system-icon">🧠</span>
+                        <span class="system-name">Нервова</span>
+                    </button>
+                    <button class="system-btn" data-system="digestive">
+                        <span class="system-icon">🍽️</span>
+                        <span class="system-name">Травна</span>
+                    </button>
+                    <button class="system-btn" data-system="circulatory">
+                        <span class="system-icon">❤️</span>
+                        <span class="system-name">Кровоносна</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Challenge Panel (for challenge mode) -->
+            <section class="challenge-panel" id="challengePanel" style="display: none;">
+                <h3>Виклик виживання</h3>
+                <div class="challenge-content" id="challengeContent"></div>
+                <div class="challenge-timer" id="challengeTimer"></div>
+            </section>
+
+            <!-- Functional Indicators -->
+            <section class="indicators-panel" id="indicatorsPanel" style="display: none;">
+                <h3>Функціональні показники</h3>
+                <div class="indicators-grid">
+                    <div class="indicator-item">
+                        <div class="indicator-label">
+                            <span class="indicator-icon">🏃</span>
+                            <span>Рухливість</span>
+                        </div>
+                        <div class="indicator-bar">
+                            <div class="indicator-fill" id="indicatorMobility" style="width: 0%"></div>
+                        </div>
+                        <div class="indicator-value" id="indicatorMobilityValue">0%</div>
+                    </div>
+                    <div class="indicator-item">
+                        <div class="indicator-label">
+                            <span class="indicator-icon">⚡</span>
+                            <span>Енерговитрати</span>
+                        </div>
+                        <div class="indicator-bar">
+                            <div class="indicator-fill" id="indicatorEnergy" style="width: 0%"></div>
+                        </div>
+                        <div class="indicator-value" id="indicatorEnergyValue">0%</div>
+                    </div>
+                    <div class="indicator-item">
+                        <div class="indicator-label">
+                            <span class="indicator-icon">⚡</span>
+                            <span>Швидкість реакції</span>
+                        </div>
+                        <div class="indicator-bar">
+                            <div class="indicator-fill" id="indicatorReaction" style="width: 0%"></div>
+                        </div>
+                        <div class="indicator-value" id="indicatorReactionValue">0%</div>
+                    </div>
+                    <div class="indicator-item">
+                        <div class="indicator-label">
+                            <span class="indicator-icon">🌍</span>
+                            <span>Відповідність середовищу</span>
+                        </div>
+                        <div class="indicator-bar">
+                            <div class="indicator-fill" id="indicatorHabitat" style="width: 0%"></div>
+                        </div>
+                        <div class="indicator-value" id="indicatorHabitatValue">0%</div>
+                    </div>
+                    <div class="indicator-item highlight">
+                        <div class="indicator-label">
+                            <span class="indicator-icon">💚</span>
+                            <span>Ймовірність виживання</span>
+                        </div>
+                        <div class="indicator-bar">
+                            <div class="indicator-fill" id="indicatorSurvival" style="width: 0%"></div>
+                        </div>
+                        <div class="indicator-value" id="indicatorSurvivalValue">0%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualization Area -->
+            <section class="visualization-section" id="visualizationSection" style="display: none;">
+                <div class="canvas-container">
+                    <canvas id="animalCanvas" width="800" height="500"></canvas>
+                    <div class="canvas-overlay" id="canvasOverlay"></div>
+                </div>
+            </section>
+
+            <!-- Control Panel -->
+            <section class="control-panel" id="controlPanel" style="display: none;">
+                <h3>Модифікація параметрів</h3>
+                <div class="controls" id="controls"></div>
+            </section>
+
+            <!-- Information Panel -->
+            <section class="info-panel" id="infoPanel" style="display: none;">
+                <h3>Інформація про систему</h3>
+                <div class="info-content" id="infoContent"></div>
+            </section>
+
+            <!-- Consequences Panel -->
+            <section class="consequences-panel" id="consequencesPanel" style="display: none;">
+                <h3>Наслідки змін</h3>
+                <div class="consequences-content" id="consequencesContent"></div>
+            </section>
+
+            <!-- Systems Interconnection Panel -->
+            <section class="interconnection-panel" id="interconnectionPanel" style="display: none;">
+                <h3>Взаємозв'язок систем</h3>
+                <div class="interconnection-content" id="interconnectionContent"></div>
+            </section>
+
+            <!-- Environmental Factors Panel -->
+            <section class="environment-panel" id="environmentPanel" style="display: none;">
+                <h3>Фактори середовища</h3>
+                <div class="environment-controls" id="environmentControls"></div>
+            </section>
+
+            <!-- Energy Balance Panel -->
+            <section class="energy-panel" id="energyPanel" style="display: none;">
+                <h3>Енергетичний баланс</h3>
+                <div class="energy-content" id="energyContent">
+                    <div class="energy-flow">
+                        <div class="energy-item">
+                            <span class="energy-label">Надходження енергії:</span>
+                            <span class="energy-value" id="energyIntake">0</span>
+                            <span class="energy-unit">ккал/день</span>
+                        </div>
+                        <div class="energy-item">
+                            <span class="energy-label">Витрати енергії:</span>
+                            <span class="energy-value" id="energyCost">0</span>
+                            <span class="energy-unit">ккал/день</span>
+                        </div>
+                        <div class="energy-item highlight">
+                            <span class="energy-label">Баланс:</span>
+                            <span class="energy-value" id="energyBalance">0</span>
+                            <span class="energy-unit">ккал/день</span>
+                        </div>
+                        <div class="energy-item">
+                            <span class="energy-label">Рівень енергії:</span>
+                            <div class="energy-bar">
+                                <div class="energy-bar-fill" id="energyLevelBar"></div>
+                            </div>
+                            <span class="energy-value" id="energyLevel">100%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Time Simulation Panel -->
+            <section class="time-panel" id="timePanel" style="display: none;">
+                <h3>Часова симуляція</h3>
+                <div class="time-controls">
+                    <div class="time-display">
+                        <span>День:</span>
+                        <span id="currentDay">0</span>
+                        <span>|</span>
+                        <span>Сезон:</span>
+                        <span id="currentSeason">Весна</span>
+                    </div>
+                    <div class="time-buttons">
+                        <button class="time-btn" id="playPauseBtn">▶️ Запустити</button>
+                        <button class="time-btn" id="stepBtn">⏭️ Крок</button>
+                        <button class="time-btn" id="resetBtn">🔄 Скинути</button>
+                        <label class="speed-control">
+                            <span>Швидкість:</span>
+                            <input type="range" id="simulationSpeed" min="1" max="10" value="5">
+                            <span id="speedValue">5x</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
